@@ -37,7 +37,7 @@ or
 ### Manually configure new network interface
 Interfaces are configured in the interfaces configuration file under **/etc/network/interfaces**.
 
-A sample file can found [here](../master/2 Network configuration/interfaces)
+A sample file can found [here](../blob/master/2 Network configuration/interfaces)
 
 #### Static configuration
 For a static configuration add

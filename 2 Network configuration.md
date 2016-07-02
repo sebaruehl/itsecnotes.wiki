@@ -35,10 +35,12 @@ or
 ```
 
 ### Manually configure new network interface
-Interfaces are configured in the interfaces configuration file under **/etc/network/interfaces**
+Interfaces are configured in the interfaces configuration file under **/etc/network/interfaces**.
+
+A sample file can found [here](../master/2 Network configuration/interfaces)
 
 #### Static configuration
-For a static configuration at
+For a static configuration add
 ```
 auto eth0
 iface eth0 inet static

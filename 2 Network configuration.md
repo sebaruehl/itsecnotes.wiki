@@ -1,3 +1,31 @@
+<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
+
+- [Network configuration](#network-configuration)
+	- [IP-addresses and netmasks](#ip-addresses-and-netmasks)
+	- [Network interfaces](#network-interfaces)
+		- [List network interfaces](#list-network-interfaces)
+- [ifconfig](#ifconfig)
+- [ip a](#ip-a)
+		- [ARP table](#arp-table)
+- [arp -v](#arp-v)
+- [ip neighbor show](#ip-neighbor-show)
+- [apr -n](#apr-n)
+- [ip neigh flush all](#ip-neigh-flush-all)
+		- [Show routing table](#show-routing-table)
+- [netstat -r](#netstat-r)
+		- [Manually configure new network interface](#manually-configure-new-network-interface)
+			- [Static configuration](#static-configuration)
+- [/etc/init.d/networking restart](#etcinitdnetworking-restart)
+			- [Configuring static routes](#configuring-static-routes)
+- [ip route add {NETWORK} via {IP} dev {INTERFACE}](#ip-route-add-network-via-ip-dev-interface)
+- [route add -net {NETWORK} netmask {NETMASK} gw {GATEWAY} dev {INTERFACE}](#route-add-net-network-netmask-netmask-gw-gateway-dev-interface)
+- [ip route add default via {IP}](#ip-route-add-default-via-ip)
+- [route add default gw {IP}](#route-add-default-gw-ip)
+		- [Enable routing](#enable-routing)
+		- [Notes](#notes)
+
+<!-- /TOC -->
+
 # Network configuration
 
 ## IP-addresses and netmasks

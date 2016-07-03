@@ -51,7 +51,7 @@ Following commands delete all possible configured rules and policies.
 
 ## Static packet firewall
 
-A sample script for configuring a static packet firewall can be found [here](../blob/master/7 Firewalls/static_firewall). In this example following rules are configured:
+A sample bash script for configuring a static packet firewall can be found [here](../blob/master/7 Firewalls/static_firewall). In this example following rules are configured:
 * Delete all rules/policies
 * Drop all traffic by default
 * Allow incoming and outgoing ssh with logging
@@ -61,5 +61,17 @@ A sample script for configuring a static packet firewall can be found [here](../
 ## Dynamic packet firewall
 
 ## Start firewall at system start
+A firewall should be present at system start, furthermore it should be running before the network interfaces are up to prevent possible malicious traffic. This can be accomplished with `iptables-save` and a bash script which is executed before the network configuration file is loaded.
+
+Save iptables configuration which should be restored at system start.
+```shell
+# iptables-save > /etc/iptables.up.rules
+```
+Create a bash script in '/etc/network/if-pre-up.d/' and make it executable.
+```shell
+# touch /etc/network/if-pre-up.d/iptables
+# chmod +x /etc/network/if-pre-up.d/iptables
+```
+A sample script can be found [here](../blob/master/7 Firewalls/iptables).
 
 ## Notes

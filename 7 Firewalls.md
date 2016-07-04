@@ -26,7 +26,10 @@ There are different actions for how to handle an specific packet.
 * LOG: log the connection
 
 ### States
-TO DO
+There are different states a packet can be in.
+* ESTABLISHED: packet is part of an established connection
+* RELATED: packets related to an established connection
+* INVALID: packets is corrupted/invalid
 
 ### Configure policies
 Policies can be set with
@@ -57,8 +60,9 @@ A sample bash script for configuring a static packet firewall can be found [here
 * Allow incoming and outgoing ssh with logging
 * Allow incoming and outgoing ftp
 
-
 ## Dynamic packet firewall
+
+A sample for the dynamic version of the above static firewall can be found [here](../blob/master/7 Firewalls/dynamic_firewall). It has the same rules configured.
 
 ## Start firewall at system start
 A firewall should be present at system start, furthermore it should be running before the network interfaces are up to prevent possible malicious traffic. This can be accomplished with `iptables-save` and a bash script which is executed before the network configuration file is loaded.
@@ -74,4 +78,26 @@ Create a bash script in '/etc/network/if-pre-up.d/' and make it executable.
 ```
 A sample script can be found [here](../blob/master/7 Firewalls/iptables).
 
+## Anti spoofing configuration
+To protected a system against spoofing attacks you have to block all internal ip addresses which come from the outside and only allow ip addresses coming from the internal network in the internal network.
+
+A sample configuration can be found [here](../blob/master/7 Firewalls/anti_spoofing). The sample system here uses the interface `eth2` for connecting to the outside and `eht1` for its own subnet. There are samples for both ipv4 and ipv6.
+
+## NAT/PAT
+A sample file can be found [here](../blob/master/7 Firewalls/NAT)
+
+## Connection-Tracking-Table
+Show content of the connection-tracking-table.
+```shell
+# cat /proc/net/ip_conntrack
+```
+To get the fill level just count the lines of the table.
+```shell
+# wc -l /proc/net/ip_conntrack
+```
+Get the maximum fill level.
+```shell
+# sysctl net.ipv4.netfilter.ip_conntrack_max
+```
 ## Notes
+* NAT automatically loads the connection-tracking-module and all connections will be kept in storage. This is not always desired. As a solution, connections which are not coming from or going to the target of the NAT can be excluded from the connection tracking with NOTRACK.

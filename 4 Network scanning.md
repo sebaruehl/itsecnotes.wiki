@@ -30,4 +30,4 @@ $ nmap -sF {IP}
 * Scanning local networks uses the ARP protocol, for non local networks the IP protocol is used. Because of ARP in local networks, MAC addresses are also resolved.
 * By default does Nmap a SYN-scan for ipv4 (establishing only half of a connection), for ipv6 it does a connect scan (establishing a full connection).
 * By default Nmap scans for every protocol the 1000 most used ports.
-* A FIN-scan sets instead of the SYN-flaf a FIN-flag. If a scanned system follows RFC guide lines it responses with a RST if a port is open and with no answer if the port is closed.
+* A FIN-scan sets instead of the SYN-flag a FIN-flag. If a scanned system follows RFC guide lines it responses with a RST if a port is open and with no answer if the port is closed.

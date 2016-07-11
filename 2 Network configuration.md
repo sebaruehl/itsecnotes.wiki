@@ -36,7 +36,7 @@ Alternatively display ARP cache with
 ```
 or
 ```shell
-# apr -n
+# arp -n
 ```
 
 Delete ARP cache with
